@@ -1,0 +1,4 @@
+# Der Abo-Link authentifiziert über seinen eigenen zufälligen Token.
+# Google sendet keinen Supabase-Login mit.
+[functions.bergquell-calendar]
+verify_jwt = false
