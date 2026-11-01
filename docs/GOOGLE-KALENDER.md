@@ -2,7 +2,9 @@
 
 Diese Erweiterung veröffentlicht einen nur lesbaren, persönlichen iCalendar-Abolink aus deiner bestehenden Supabase-Datenbank. Beltour, Airbnb, andere Vermietungen und Eigenbelegung erscheinen zusammen unter «Bergquell BQA1MITTE». Die Buchungen werden weiterhin ausschliesslich im Belegungsplan gepflegt. Gastnamen, Reservationsnummern und Bemerkungen werden nicht übertragen.
 
-**Der Code auf GitHub allein aktiviert den Kalender noch nicht. Einmal die folgenden Schritte im bestehenden Supabase-Projekt durchführen.**
+**Im bestehenden Projekt «bergquell» wurden Datenbank-Erweiterung und Kalenderfunktion am 1. November 2026 eingerichtet. Der Live-Abruf mit 30 Belegungen wurde geprüft. Dort kannst du direkt bei Schritt 3 fortfahren.**
+
+Für eine neue Installation gelten die Schritte 1 und 2 unten. Der Code auf GitHub allein stellt die Funktion nicht in einem anderen Supabase-Projekt bereit.
 
 ## 1. SQL-Erweiterung ausführen
 

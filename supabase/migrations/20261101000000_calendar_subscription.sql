@@ -10,7 +10,11 @@ revoke all on public.bergquell_calendar_tokens from public, anon, authenticated;
 grant select on public.bergquell_calendar_tokens to service_role;
 grant select on public.bergquell_bookings to service_role;
 
-create or replace function public.bergquell_calendar_link(p_action text default 'get')
+create schema if not exists bergquell_private;
+revoke all on schema bergquell_private from public, anon;
+grant usage on schema bergquell_private to authenticated;
+
+create or replace function bergquell_private.calendar_link(p_action text default 'get')
 returns text language plpgsql security definer set search_path = public, pg_temp as $$
 declare v_user uuid := auth.uid(); v_token text;
 begin
@@ -37,6 +41,14 @@ begin
   select token into v_token from public.bergquell_calendar_tokens where user_id=v_user;
   return v_token;
 end $$;
+revoke all on function bergquell_private.calendar_link(text) from public, anon;
+grant execute on function bergquell_private.calendar_link(text) to authenticated;
+
+-- Nur dieser schmale Invoker-Wrapper ist über die Data API aufrufbar.
+create or replace function public.bergquell_calendar_link(p_action text default 'get')
+returns text language sql security invoker set search_path = public, pg_temp as $$
+  select bergquell_private.calendar_link(p_action);
+$$;
 revoke all on function public.bergquell_calendar_link(text) from public, anon;
 grant execute on function public.bergquell_calendar_link(text) to authenticated;
 -- Auch manuell geänderte Belegungen erhalten einen neuen Änderungszeitpunkt.
